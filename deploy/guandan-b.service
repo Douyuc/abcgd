@@ -1,0 +1,15 @@
+[Unit]
+Description=Guandan AI Competition Instance B (Port 8000)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/guandan-ai
+ExecStart=/usr/bin/python3 /opt/guandan-ai/scripts/run_instance.py --host 0.0.0.0 --port 8000 --name instance-B --budget 0.65 --log-file /opt/guandan-ai/logs/instance_b.log
+Restart=always
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
